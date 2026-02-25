@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Community Real Estate Fund</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #22c55e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .warning {
+      background: red;
+      padding: 10px;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="warning">
+  DEMO MODE – No Real Funds – No Real Payments – Testing Only
+</div>
+
+<div class="container">
+
+  <h1>Community Real Estate Investment</h1>
+
+  <div class="card">
+    <h3>Weekly Investment</h3>
+    <p>Minimum Investment: <strong>$200 per week</strong></p>
+    <input type="number" id="weekly" placeholder="Enter weekly amount (min $200)">
+    <button onclick="calculate()">Calculate Projection</button>
+    <p id="result"></p>
+  </div>
+
+  <div class="card">
+    <h3>Withdrawal Request</h3>
+    <p>2% Withdrawal Fee Applies</p>
+    <input type="number" id="withdraw" placeholder="Enter withdrawal amount">
+    
+    <select id="method">
+      <option value="bank">Bank Transfer</option>
+      <option value="btc">Bitcoin Wallet</option>
+    </select>
+
+    <button onclick="withdraw()">Request Withdrawal</button>
+    <p id="withdrawResult"></p>
+  </div>
+
+</div>
+
+<script>
+function calculate() {
+  let weekly = document.getElementById("weekly").value;
+  if (weekly < 200) {
+    document.getElementById("result").innerHTML = "Minimum investment is $200 per week.";
+    return;
+  }
+
+  let yearly = weekly * 52;
+  let projected = yearly * 1.22; // 22% annual return
+
+  document.getElementById("result").innerHTML =
+    "Annual Investment: $" + yearly.toFixed(2) +
+    "<br>Projected Value After 1 Year (22% return): $" +
+    projected.toFixed(2);
+}
+
+function withdraw() {
+  let amount = document.getElementById("withdraw").value;
+  let fee = amount * 0.02;
+  let finalAmount = amount - fee;
+  let method = document.getElementById("method").value;
+
+  if (amount <= 0) {
+    document.getElementById("withdrawResult").innerHTML = "Enter valid amount.";
+    return;
+  }
+
+  document.getElementById("withdrawResult").innerHTML =
+    "Withdrawal Request Submitted.<br>" +
+    "Method: " + method.toUpperCase() + "<br>" +
+    "Processing Time: 30 Days<br>" +
+    "2% Fee: $" + fee.toFixed(2) + "<br>" +
+    "You Will Receive: $" + finalAmount.toFixed(2) +
+    "<br><br>Status: Pending (Demo)";
+}
+</script>
+
+</body>
+</html>
